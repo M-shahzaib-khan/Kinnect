@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name=".KinnectApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.I230850">
+
+        <!-- 01 · Splash is the launcher entry point -->
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.I230850.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 02 · Log in -->
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 03 · Sign up -->
+        <activity
+            android:name=".SignUpActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 04 · Home -->
+        <activity
+            android:name=".HomeActivity"
+            android:exported="false" />
+
+        <!-- 05 · Reaction picker (opened from a Home post) -->
+        <activity
+            android:name=".ReactionPickerActivity"
+            android:exported="false" />
+
+        <!-- 06 · Comments -->
+        <activity
+            android:name=".CommentsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 07 · Create post -->
+        <activity
+            android:name=".CreatePostActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 08 · Photo picker -->
+        <activity
+            android:name=".PhotoPickerActivity"
+            android:exported="false" />
+
+        <!-- 09 · Camera -->
+        <activity
+            android:name=".CameraActivity"
+            android:exported="false"
+            android:theme="@style/Theme.I230850.Dark" />
+
+        <!-- 10 · Story editor (opened by the Camera shutter) -->
+        <activity
+            android:name=".StoryEditorActivity"
+            android:exported="false"
+            android:theme="@style/Theme.I230850.Dark" />
+
+        <!-- 11 · Story viewer -->
+        <activity
+            android:name=".StoryViewerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.I230850.Dark"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 12 · Your story (shown after sharing from the Story editor) -->
+        <activity
+            android:name=".YourStoryActivity"
+            android:exported="false"
+            android:theme="@style/Theme.I230850.Dark" />
+
+        <!-- 13 · Search -->
+        <activity
+            android:name=".SearchActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 14 · Friends -->
+        <activity
+            android:name=".FriendsActivity"
+            android:exported="false" />
+
+        <!-- 15 · Profile (opened from your avatar on Home) -->
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false" />
+
+        <!-- 16 · Edit profile -->
+        <activity
+            android:name=".EditProfileActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 17 · Other profile (Omar Farooq) -->
+        <activity
+            android:name=".OtherProfileActivity"
+            android:exported="false" />
+
+        <!-- 18 · Notifications -->
+        <activity
+            android:name=".NotificationsActivity"
+            android:exported="false" />
+
+        <!-- 19 · Menu -->
+        <activity
+            android:name=".MenuActivity"
+            android:exported="false" />
+
+        <!-- 20 · Chats -->
+        <activity
+            android:name=".ChatsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 21 · Chat (one conversation, opened from Chats) -->
+        <activity
+            android:name=".ChatActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 22 · Voice call -->
+        <activity
+            android:name=".VoiceCallActivity"
+            android:exported="false"
+            android:theme="@style/Theme.I230850.Call" />
+
+        <!-- 23 · Marketplace -->
+        <activity
+            android:name=".MarketplaceActivity"
+            android:exported="false" />
+    </application>
+
+</manifest>
