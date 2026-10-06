@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Side gutter of the auth screens; grows on wide screens so the form keeps a phone-like width -->
+    <dimen name="screen_padding_h">20dp</dimen>
+    <dimen name="field_radius">14dp</dimen>
+    <dimen name="card_radius">16dp</dimen>
+    <!-- Height of the draft when it sits on a coloured background -->
+    <dimen name="coloured_post_min_height">220dp</dimen>
+    <!-- Story viewer -->
+    <dimen name="story_segment_gap">4dp</dimen>
+    <dimen name="reaction_float_distance">180dp</dimen>
+    <dimen name="heart_float_distance">240dp</dimen>
+    <dimen name="heart_bubble_size">30dp</dimen>
+    <!-- Other profile -->
+    <dimen name="photo_tile_gap">6dp</dimen>
+    <!-- Menu -->
+    <dimen name="menu_option_height">44dp</dimen>
+</resources>

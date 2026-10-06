@@ -1,0 +1,11 @@
+<resources>
+    <!-- Android 12+ shows a system splash first; keep it the same teal as our own splash -->
+    <style name="Theme.I230850.Splash" parent="Theme.I230850">
+        <item name="android:windowBackground">@color/primary_teal</item>
+        <item name="android:statusBarColor">@color/primary_teal</item>
+        <item name="android:navigationBarColor">@color/primary_teal</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowSplashScreenBackground">@color/primary_teal</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_kinnect_rings_splash</item>
+    </style>
+</resources>

@@ -1,0 +1,416 @@
+<resources>
+    <!-- Base application theme: the Kinnect UI is light-only, so the theme does not follow system dark mode -->
+    <style name="Base.Theme.I230850" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary_teal</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorAccent">@color/primary_teal</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <!-- Only android:fontFamily: a theme-level app:fontFamily would override the bold / extrabold
+             fonts set on individual views and make all text regular weight -->
+        <item name="android:fontFamily">@font/figtree</item>
+        <item name="android:spinnerItemStyle">@style/Kinnect.SpinnerItem</item>
+        <item name="android:spinnerDropDownItemStyle">@style/Kinnect.SpinnerDropDownItem</item>
+    </style>
+
+    <style name="Theme.I230850" parent="Base.Theme.I230850" />
+
+    <!-- Splash: teal window so there is no light flash before the layout draws -->
+    <style name="Theme.I230850.Splash" parent="Theme.I230850">
+        <item name="android:windowBackground">@color/primary_teal</item>
+        <item name="android:statusBarColor">@color/primary_teal</item>
+        <item name="android:navigationBarColor">@color/primary_teal</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Camera and story screens: near-black window with light status bar icons -->
+    <style name="Theme.I230850.Dark" parent="Theme.I230850">
+        <item name="android:windowBackground">@color/camera_bg</item>
+        <item name="android:statusBarColor">@color/camera_bg</item>
+        <item name="android:navigationBarColor">@color/camera_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Voice call: teal window and bars -->
+    <style name="Theme.I230850.Call" parent="Theme.I230850">
+        <item name="android:windowBackground">@color/primary_teal</item>
+        <item name="android:statusBarColor">@color/primary_teal</item>
+        <item name="android:navigationBarColor">@color/primary_teal</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- ===== Text styles shared by the auth screens ===== -->
+
+    <!-- Small grey caption shown inside a field, above its value -->
+    <style name="Kinnect.FieldLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">@font/figtree_medium</item>
+    </style>
+
+    <!-- Borderless EditText that sits inside a bg_input_field box -->
+    <style name="Kinnect.FieldValue" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">1dp</item>
+        <item name="android:background">@null</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/text_secondary</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">@font/figtree_regular</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <!-- Bold section heading (Birthday, Gender) -->
+    <style name="Kinnect.SectionTitle" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/figtree_bold</item>
+    </style>
+
+    <!-- Full-width pill button filled with the brand teal -->
+    <style name="Kinnect.PrimaryButton" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/bg_primary_button</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">@font/figtree_bold</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- "Like" / "Reply" under a comment bubble -->
+    <style name="Kinnect.CommentAction" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:fontFamily">@font/figtree_bold</item>
+        <item name="android:textColor">@color/text_icon</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Curved connector from a parent comment into a reply. The negative top margin lets the line
+         start under the comment above; its bottom lines up with the centre of a 28dp reply avatar. -->
+    <style name="Kinnect.ThreadElbow" parent="">
+        <item name="android:layout_width">27dp</item>
+        <item name="android:layout_height">57dp</item>
+        <item name="android:layout_marginStart">34dp</item>
+        <item name="android:layout_marginTop">-43dp</item>
+        <item name="android:src">@drawable/ic_thread_elbow</item>
+    </style>
+
+    <!-- Coloured background swatch on Create post (colour set with backgroundTint) -->
+    <style name="Kinnect.Swatch" parent="">
+        <item name="android:layout_width">34dp</item>
+        <item name="android:layout_height">34dp</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:background">@drawable/bg_swatch</item>
+        <item name="android:contentDescription">@string/cd_swatch_colour</item>
+    </style>
+
+    <!-- One option row in the Create post bottom sheet -->
+    <style name="Kinnect.SheetRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+    </style>
+
+    <style name="Kinnect.SheetIcon" parent="">
+        <item name="android:layout_width">26dp</item>
+        <item name="android:layout_height">26dp</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+
+    <style name="Kinnect.SheetLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">13dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <!-- Gallery / Photo / Video tabs on the Photo picker -->
+    <style name="Kinnect.SourceTab" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+
+    <style name="Kinnect.SourceTabIndicator" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">3dp</item>
+        <item name="android:layout_gravity">top</item>
+        <item name="android:background">@color/primary_teal</item>
+    </style>
+
+    <style name="Kinnect.SourceTabLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:fontFamily">@font/figtree_bold</item>
+        <item name="android:textColor">@color/text_icon</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <!-- Round 44dp control on a camera / story image -->
+    <style name="Kinnect.ControlButton" parent="">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:background">@drawable/bg_control_circle</item>
+        <item name="android:foreground">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:padding">11dp</item>
+        <item name="tint">@color/white</item>
+    </style>
+
+    <!-- TEXT / LIVE / STORY / POST / BOOMERANG under the camera -->
+    <style name="Kinnect.CameraMode" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_marginStart">5dp</item>
+        <item name="android:layout_marginEnd">5dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="Kinnect.CameraModeLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">40dp</item>
+        <item name="android:paddingStart">2dp</item>
+        <item name="android:paddingEnd">2dp</item>
+        <item name="android:fontFamily">@font/figtree_bold</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textColor">@color/camera_mode_idle</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="Kinnect.CameraModeIndicator" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">3dp</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:background">@color/white</item>
+        <item name="android:visibility">invisible</item>
+    </style>
+
+    <!-- Your story / Close friends pills under the story editor -->
+    <style name="Kinnect.StoryPill" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_story_pill</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+    </style>
+
+    <style name="Kinnect.StoryPillLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">10dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">@font/figtree_bold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- Create / Highlight / Send / More under your own story -->
+    <style name="Kinnect.StoryAction" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="Kinnect.StoryActionIcon" parent="">
+        <item name="android:layout_width">26dp</item>
+        <item name="android:layout_height">26dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="tint">@color/white</item>
+    </style>
+
+    <style name="Kinnect.StoryActionLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Small initials avatar in the "Seen by" stack -->
+    <style name="Kinnect.SeenAvatar" parent="">
+        <item name="android:layout_width">26dp</item>
+        <item name="android:layout_height">26dp</item>
+        <item name="android:background">@drawable/bg_circle_avatar</item>
+        <item name="android:fontFamily">@font/figtree_bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">9sp</item>
+    </style>
+
+    <!-- Pill filter chip (Search filters, Friends tabs, Profile tabs) -->
+    <style name="Kinnect.FilterChip" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">36dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:background">@drawable/bg_filter_chip</item>
+        <item name="android:fontFamily">@font/figtree_bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:textColor">@color/filter_chip_text</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Bold section heading in lists (People, Groups, Details, Friends) -->
+    <style name="Kinnect.ListSection" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/figtree_extrabold</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <!-- Posts / Photos / Videos / Groups on the Profile -->
+    <style name="Kinnect.TabChip" parent="Kinnect.FilterChip">
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_marginEnd">4dp</item>
+        <item name="android:background">@drawable/bg_tab_chip</item>
+        <item name="android:textColor">@color/tab_chip_text</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- One line in the Profile Details list -->
+    <style name="Kinnect.DetailRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="android:drawablePadding">14dp</item>
+        <item name="drawableTint">@color/text_icon</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <!-- Initials tile in the Profile friends grid -->
+    <style name="Kinnect.FriendTile" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">@drawable/bg_friend_tile</item>
+        <item name="android:fontFamily">@font/figtree_extrabold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">40sp</item>
+    </style>
+
+    <style name="Kinnect.FriendTileName" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:fontFamily">@font/figtree_semibold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Label column of the Edit profile form -->
+    <style name="Kinnect.FormLabel" parent="">
+        <item name="android:layout_width">104dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- Underlined value column of the Edit profile form -->
+    <style name="Kinnect.FormValue" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/bg_form_underline</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/text_secondary</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <style name="Kinnect.FormRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+    </style>
+
+    <!-- Chats / People / Stories bar at the bottom of Chats -->
+    <style name="Kinnect.ChatNavIcon" parent="">
+        <item name="android:layout_width">26dp</item>
+        <item name="android:layout_height">26dp</item>
+        <item name="android:importantForAccessibility">no</item>
+        <item name="tint">@color/text_icon</item>
+    </style>
+
+    <style name="Kinnect.ChatNavLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:fontFamily">@font/figtree_semibold</item>
+        <item name="android:textColor">@color/text_icon</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Teal icon button in the Chat header and composer -->
+    <style name="Kinnect.ChatIconButton" parent="">
+        <item name="android:layout_width">42dp</item>
+        <item name="android:layout_height">42dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:padding">9dp</item>
+        <item name="tint">@color/primary_teal</item>
+    </style>
+
+    <!-- Round 56dp control on the Voice call screen -->
+    <style name="Kinnect.CallButton" parent="">
+        <item name="android:layout_width">56dp</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:background">@drawable/bg_call_button</item>
+        <item name="android:foreground">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:padding">15dp</item>
+        <item name="tint">@color/white</item>
+    </style>
+
+    <style name="Kinnect.SpinnerItem" parent="Widget.AppCompat.TextView.SpinnerItem">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">@font/figtree_regular</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+    </style>
+
+    <style name="Kinnect.SpinnerDropDownItem" parent="Widget.AppCompat.DropDownItem.Spinner">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/figtree_regular</item>
+    </style>
+</resources>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand -->
+    <color name="primary_teal">#0B5F63</color>
+    <color name="accent_rust">#B84A2A</color>
+
+    <!-- Surfaces -->
+    <color name="background">#F4F2EE</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="card_stroke">#E4E0D8</color>
+    <color name="input_stroke">#D6D1C8</color>
+    <color name="track_grey">#D5D0CA</color>
+    <color name="dashed_grey">#91908C</color>
+
+    <!-- Text -->
+    <color name="text_primary">#1C1B19</color>
+    <color name="text_secondary">#5E5A54</color>
+    <color name="splash_caption">#CFE3E2</color>
+
+    <!-- Feed -->
+    <color name="surface_muted">#ECE9E4</color>
+    <color name="divider">#E1E1DF</color>
+    <color name="section_band">#E7E3DA</color>
+    <color name="composer_stroke">#D2D2D0</color>
+    <color name="story_create_top">#E3EFEF</color>
+    <color name="story_create_stroke">#E4EAE6</color>
+    <color name="comment_bubble">#EAE7E1</color>
+    <color name="section_bg">#F6F4EF</color>
+    <color name="text_icon">#484743</color>
+
+    <!-- Initials avatars -->
+    <color name="avatar_lm">#7A4E7F</color>
+    <color name="avatar_of">#2D6C4F</color>
+    <color name="avatar_si">#4D4E8F</color>
+    <color name="avatar_ha">#8A5A2A</color>
+    <color name="avatar_ak">#9C4D56</color>
+
+    <!-- Reactions -->
+    <color name="react_love">#D1394E</color>
+    <color name="react_amber">#D4891A</color>
+    <color name="tooltip_bg">#1F2024</color>
+
+    <!-- Comments -->
+    <color name="avatar_zr">#3F6D8F</color>
+    <color name="avatar_mc">#6C5B2F</color>
+    <color name="thread_line">#D2D1CC</color>
+
+    <!-- Create post -->
+    <color name="chip_teal_bg">#EBF5F3</color>
+    <color name="swatch_green">#2F6B4F</color>
+    <color name="swatch_amber">#C98611</color>
+    <color name="icon_steel">#3E6E80</color>
+    <color name="icon_maroon">#9C3D4A</color>
+
+    <!-- Photo picker -->
+    <color name="overlay_dark">#8C000000</color>
+
+    <!-- 30% black dim behind the reaction picker; scrim_on_white is that dim over a white surface -->
+    <color name="scrim">#4D000000</color>
+    <color name="scrim_on_white">#B3B3B3</color>
+
+    <!-- Camera / stories -->
+    <color name="camera_bg">#131313</color>
+    <color name="camera_mode_idle">#C9C5BE</color>
+    <color name="control_overlay">#4D000000</color>
+    <color name="shutter_ring">#59FFFFFF</color>
+    <color name="story_pill">#262624</color>
+    <color name="story_pill_pressed">#34342F</color>
+    <color name="close_friends_green">#2E9C5A</color>
+    <color name="story_track">#66FFFFFF</color>
+    <color name="message_stroke">#8C8C88</color>
+    <color name="message_hint">#A3A29E</color>
+
+    <!-- Search -->
+    <color name="chip_selected_bg">#E1EEEE</color>
+    <color name="clear_button">#A39F99</color>
+    <color name="avatar_ds">#9C3D4A</color>
+
+    <!-- Chat -->
+    <color name="bubble_quote">#F2F0EC</color>
+
+    <!-- Voice call -->
+    <color name="call_button">#26FFFFFF</color>
+    <color name="call_halo">#12FFFFFF</color>
+    <color name="end_call">#C62828</color>
+    <color name="end_call_pressed">#A31F1F</color>
+
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>
