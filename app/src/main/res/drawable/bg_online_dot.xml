@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Green "active now" dot with a white ring, on an avatar's lower-right edge -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/close_friends_green" />
+    <stroke
+        android:width="2.5dp"
+        android:color="@color/surface" />
+</shape>
