@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 03 · Sign up (step 2 of 3: name, birthday, gender, email, password) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_padding_h"
+        android:paddingTop="12dp"
+        android:paddingBottom="24dp">
+
+        <!-- ===== Top bar: back, title, step counter ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="-8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_back"
+                android:padding="8dp"
+                android:src="@drawable/ic_chevron_left"
+                app:tint="@color/text_primary" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/figtree_extrabold"
+                android:text="@string/create_account"
+                android:textColor="@color/text_primary"
+                android:textSize="20sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/step_2_of_3"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Step progress: 2 of 3 segments filled -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_progress_filled" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginHorizontal="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_progress_filled" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_progress_empty" />
+        </LinearLayout>
+
+        <!-- ===== Headline + photo placeholder with overlapping camera button ===== -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                android:id="@+id/tvHeadline"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="14dp"
+                android:fontFamily="@font/figtree_extrabold"
+                android:lineSpacingMultiplier="0.95"
+                android:text="@string/signup_headline"
+                android:textColor="@color/text_primary"
+                android:textSize="26sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/flPhoto"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <FrameLayout
+                android:id="@+id/flPhoto"
+                android:layout_width="74dp"
+                android:layout_height="74dp"
+                android:background="@drawable/bg_dashed_circle"
+                android:contentDescription="@string/cd_add_photo"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_person_outline"
+                    app:tint="@color/text_primary" />
+            </FrameLayout>
+
+            <!-- Camera button sits on the circle's lower-right edge -->
+            <FrameLayout
+                android:id="@+id/btnAddPhoto"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:background="@drawable/bg_camera_badge"
+                android:contentDescription="@string/cd_add_photo"
+                app:layout_constraintCircle="@id/flPhoto"
+                app:layout_constraintCircleAngle="135"
+                app:layout_constraintCircleRadius="31dp"
+                tools:ignore="MissingConstraints">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_camera_outline"
+                    app:tint="@color/white" />
+            </FrameLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- ===== First / last name ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:baselineAligned="false"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_input_field"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingHorizontal="15dp">
+
+                <TextView
+                    style="@style/Kinnect.FieldLabel"
+                    android:labelFor="@id/etFirstName"
+                    android:text="@string/first_name" />
+
+                <EditText
+                    android:id="@+id/etFirstName"
+                    style="@style/Kinnect.FieldValue"
+                    android:autofillHints="personGivenName"
+                    android:inputType="textPersonName|textCapWords"
+                    tools:text="@string/sample_first_name" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_input_field"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingHorizontal="15dp">
+
+                <TextView
+                    style="@style/Kinnect.FieldLabel"
+                    android:labelFor="@id/etLastName"
+                    android:text="@string/last_name" />
+
+                <EditText
+                    android:id="@+id/etLastName"
+                    style="@style/Kinnect.FieldValue"
+                    android:autofillHints="personFamilyName"
+                    android:inputType="textPersonName|textCapWords"
+                    tools:text="@string/sample_last_name" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ===== Birthday ===== -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Kinnect.SectionTitle"
+                android:text="@string/birthday" />
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginStart="8dp"
+                android:contentDescription="@string/cd_birthday_info"
+                android:src="@drawable/ic_info_outline"
+                app:tint="@color/text_secondary" />
+        </LinearLayout>
+
+        <!-- Day / Month / Year dropdowns (Spinner inside each box, custom chevron on the right) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:baselineAligned="false"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/boxDay"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_input_field"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="13dp"
+                android:paddingEnd="10dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Kinnect.FieldLabel"
+                        android:text="@string/day" />
+
+                    <Spinner
+                        android:id="@+id/spDay"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@null"
+                        android:entries="@array/birth_days"
+                        android:spinnerMode="dropdown" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_down"
+                    app:tint="@color/text_primary" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/boxMonth"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginHorizontal="9dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_input_field"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="13dp"
+                android:paddingEnd="10dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Kinnect.FieldLabel"
+                        android:text="@string/month" />
+
+                    <Spinner
+                        android:id="@+id/spMonth"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@null"
+                        android:entries="@array/birth_months"
+                        android:spinnerMode="dropdown" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_down"
+                    app:tint="@color/text_primary" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/boxYear"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_input_field"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="13dp"
+                android:paddingEnd="10dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Kinnect.FieldLabel"
+                        android:text="@string/year" />
+
+                    <!-- Year list is filled in SignUpActivity (current year back to 1905) -->
+                    <Spinner
+                        android:id="@+id/spYear"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@null"
+                        android:spinnerMode="dropdown" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_down"
+                    app:tint="@color/text_primary" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ===== Gender ===== -->
+        <TextView
+            style="@style/Kinnect.SectionTitle"
+            android:layout_marginTop="12dp"
+            android:text="@string/gender" />
+
+        <RadioGroup
+            android:id="@+id/rgGender"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="10dp"
+            android:checkedButton="@id/rbMale"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbFemale"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_gender_option"
+                android:button="@null"
+                android:drawableEnd="@drawable/radio_indicator"
+                android:gravity="center_vertical"
+                android:paddingStart="13dp"
+                android:paddingEnd="11dp"
+                android:text="@string/female"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <RadioButton
+                android:id="@+id/rbMale"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginHorizontal="9dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_gender_option"
+                android:button="@null"
+                android:drawableEnd="@drawable/radio_indicator"
+                android:gravity="center_vertical"
+                android:paddingStart="13dp"
+                android:paddingEnd="11dp"
+                android:text="@string/male"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <RadioButton
+                android:id="@+id/rbCustom"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_gender_option"
+                android:button="@null"
+                android:drawableEnd="@drawable/radio_indicator"
+                android:gravity="center_vertical"
+                android:paddingStart="13dp"
+                android:paddingEnd="11dp"
+                android:text="@string/custom"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+        </RadioGroup>
+
+        <!-- ===== Email ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_input_field"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:paddingHorizontal="15dp">
+
+            <TextView
+                style="@style/Kinnect.FieldLabel"
+                android:labelFor="@id/etSignUpEmail"
+                android:text="@string/email" />
+
+            <EditText
+                android:id="@+id/etSignUpEmail"
+                style="@style/Kinnect.FieldValue"
+                android:autofillHints="emailAddress"
+                android:inputType="textEmailAddress"
+                tools:text="@string/sample_email" />
+        </LinearLayout>
+
+        <!-- ===== New password + show/hide ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_input_field"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="15dp"
+            android:paddingEnd="12dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Kinnect.FieldLabel"
+                    android:labelFor="@id/etSignUpPassword"
+                    android:text="@string/new_password" />
+
+                <EditText
+                    android:id="@+id/etSignUpPassword"
+                    style="@style/Kinnect.FieldValue"
+                    android:autofillHints="newPassword"
+                    android:inputType="textPassword"
+                    android:letterSpacing="0.2"
+                    tools:text="@string/sample_new_password" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/ivToggleSignUpPassword"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_show_password"
+                android:padding="10dp"
+                android:src="@drawable/ic_eye"
+                app:tint="@color/text_secondary" />
+        </LinearLayout>
+
+        <!-- Password strength: 0-3 bars + label, updated as the password is typed -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/strength1"
+                android:layout_width="0dp"
+                android:layout_height="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_progress_empty" />
+
+            <View
+                android:id="@+id/strength2"
+                android:layout_width="0dp"
+                android:layout_height="4dp"
+                android:layout_marginHorizontal="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_progress_empty" />
+
+            <View
+                android:id="@+id/strength3"
+                android:layout_width="0dp"
+                android:layout_height="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_progress_empty" />
+
+            <TextView
+                android:id="@+id/tvStrength"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:fontFamily="@font/figtree_bold"
+                tools:text="@string/strength_medium"
+                android:textColor="@color/accent_rust"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Terms -->
+        <CheckBox
+            android:id="@+id/cbTerms"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="-6dp"
+            android:layout_marginTop="6dp"
+            android:checked="true"
+            android:paddingStart="6dp"
+            android:paddingEnd="0dp"
+            android:text="@string/agree_terms"
+            android:textColor="@color/text_secondary"
+            android:textSize="15sp"
+            app:buttonTint="@color/primary_teal" />
+
+        <Button
+            android:id="@+id/btnCreateAccountSubmit"
+            style="@style/Kinnect.PrimaryButton"
+            android:layout_marginTop="4dp"
+            android:text="@string/create_account" />
+
+        <!-- "Already have an account? Log in" – whole row returns to Log in -->
+        <LinearLayout
+            android:id="@+id/llAlreadyHaveAccount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:background="?attr/selectableItemBackground"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/already_have_account"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/tvLogInLink"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:fontFamily="@font/figtree_bold"
+                android:text="@string/log_in"
+                android:textColor="@color/primary_teal"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
