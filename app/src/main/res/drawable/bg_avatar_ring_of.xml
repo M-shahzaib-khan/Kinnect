@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Omar's big avatar: teal story ring, white gap, green disc -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/primary_teal" />
+        </shape>
+    </item>
+    <item android:bottom="3dp" android:left="3dp" android:right="3dp" android:top="3dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/surface" />
+        </shape>
+    </item>
+    <item android:bottom="7dp" android:left="7dp" android:right="7dp" android:top="7dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/avatar_of" />
+        </shape>
+    </item>
+</layer-list>

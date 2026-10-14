@@ -1,0 +1,552 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 04 · Home feed
+     Fixed top bar + tab bar; composer, stories and posts scroll underneath. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".HomeActivity">
+
+    <!-- ===== Top bar: wordmark, search, chats (with unread badge) ===== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="17dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/figtree_extrabold"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.03"
+            android:text="@string/brand_wordmark"
+            android:textColor="@color/primary_teal"
+            android:textSize="31sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/btnSearch"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_round_button"
+            android:contentDescription="@string/cd_search"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:padding="9dp"
+            android:src="@drawable/ic_search"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnChats"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/text_primary" />
+
+        <ImageView
+            android:id="@+id/btnChats"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_round_button"
+            android:contentDescription="@string/cd_chats"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:padding="9dp"
+            android:src="@drawable/ic_messenger"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/text_primary" />
+
+        <!-- Unread chats badge overlapping the chats button -->
+        <TextView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:background="@drawable/bg_badge"
+            android:fontFamily="@font/figtree_bold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="@string/chats_badge"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            app:layout_constraintCircle="@id/btnChats"
+            app:layout_constraintCircleAngle="43"
+            app:layout_constraintCircleRadius="19dp"
+            tools:ignore="MissingConstraints" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- ===== Tab bar (Home active) ===== -->
+    <include layout="@layout/include_tab_bar" />
+
+    <!-- ===== Scrolling feed ===== -->
+    <ScrollView
+        android:id="@+id/feedScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Composer -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="67dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="17dp">
+
+                <TextView
+                    android:id="@+id/tvMyAvatar"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_circle_avatar"
+                    android:fontFamily="@font/figtree_bold"
+                    android:gravity="center"
+                    android:text="@string/my_initials"
+                    android:textColor="@color/white"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/tvComposer"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_composer"
+                    android:ellipsize="end"
+                    android:gravity="center_vertical"
+                    android:maxLines="1"
+                    android:paddingHorizontal="16dp"
+                    android:text="@string/composer_hint"
+                    android:textColor="@color/text_icon"
+                    android:textSize="16sp" />
+
+                <ImageView
+                    android:id="@+id/btnAddPhoto"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="16dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_add_photo_to_post"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_image"
+                    app:tint="@color/primary_teal" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:background="@color/section_band" />
+
+            <!-- ===== Stories (horizontal) ===== -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:paddingHorizontal="17dp"
+                android:paddingVertical="12dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <!-- Create story: avatar on a tinted top, + button overlapping the split -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardCreateStory"
+                        android:layout_width="103dp"
+                        android:layout_height="175dp"
+                        app:cardBackgroundColor="@color/surface"
+                        app:cardCornerRadius="14dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="@color/story_create_stroke"
+                        app:strokeWidth="1dp">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent">
+
+                            <View
+                                android:id="@+id/storyCreateTop"
+                                android:layout_width="0dp"
+                                android:layout_height="119dp"
+                                android:background="@color/story_create_top"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:layout_width="64dp"
+                                android:layout_height="64dp"
+                                android:layout_marginTop="28dp"
+                                android:background="@drawable/bg_circle_avatar"
+                                android:fontFamily="@font/figtree_bold"
+                                android:gravity="center"
+                                android:text="@string/my_initials"
+                                android:textColor="@color/white"
+                                android:textSize="24sp"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <!-- Centred on the edge between the tinted top and the white bottom -->
+                            <ImageView
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:background="@drawable/bg_plus_button"
+                                android:importantForAccessibility="no"
+                                android:padding="7dp"
+                                android:src="@drawable/ic_plus"
+                                app:layout_constraintBottom_toBottomOf="@id/storyCreateTop"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/storyCreateTop"
+                                app:tint="@color/white" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="14dp"
+                                android:fontFamily="@font/figtree_bold"
+                                android:text="@string/create_story"
+                                android:textColor="@color/text_primary"
+                                android:textSize="14sp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Story: Omar Farooq -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardStoryOmar"
+                        android:layout_width="103dp"
+                        android:layout_height="175dp"
+                        android:layout_marginStart="8dp"
+                        app:cardCornerRadius="14dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/img_story_night" />
+
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_margin="8dp"
+                            android:background="@drawable/bg_story_ring">
+
+                            <TextView
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/bg_circle_avatar"
+                                android:backgroundTint="@color/avatar_of"
+                                android:fontFamily="@font/figtree_bold"
+                                android:gravity="center"
+                                android:text="@string/story_of_initials"
+                                android:textColor="@color/white"
+                                android:textSize="11sp" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom|start"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginEnd="6dp"
+                            android:layout_marginBottom="12dp"
+                            android:fontFamily="@font/figtree_bold"
+                            android:maxLines="1"
+                            android:text="@string/story_of_name"
+                            android:textColor="@color/white"
+                            android:textSize="14sp" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Story: Sara Iqbal -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardStorySara"
+                        android:layout_width="103dp"
+                        android:layout_height="175dp"
+                        android:layout_marginStart="8dp"
+                        app:cardCornerRadius="14dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/img_story_dusk" />
+
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_margin="8dp"
+                            android:background="@drawable/bg_story_ring">
+
+                            <TextView
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/bg_circle_avatar"
+                                android:backgroundTint="@color/avatar_si"
+                                android:fontFamily="@font/figtree_bold"
+                                android:gravity="center"
+                                android:text="@string/story_si_initials"
+                                android:textColor="@color/white"
+                                android:textSize="11sp" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom|start"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginEnd="6dp"
+                            android:layout_marginBottom="12dp"
+                            android:fontFamily="@font/figtree_bold"
+                            android:maxLines="1"
+                            android:text="@string/story_si_name"
+                            android:textColor="@color/white"
+                            android:textSize="14sp" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Story: Hamza Ali (runs off the edge, scroll to see it) -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardStoryHamza"
+                        android:layout_width="103dp"
+                        android:layout_height="175dp"
+                        android:layout_marginStart="8dp"
+                        app:cardCornerRadius="14dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/img_story_meadow" />
+
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_margin="8dp"
+                            android:background="@drawable/bg_story_ring">
+
+                            <TextView
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/bg_circle_avatar"
+                                android:backgroundTint="@color/avatar_ha"
+                                android:fontFamily="@font/figtree_bold"
+                                android:gravity="center"
+                                android:text="@string/story_ha_initials"
+                                android:textColor="@color/white"
+                                android:textSize="11sp" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom|start"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginEnd="6dp"
+                            android:layout_marginBottom="12dp"
+                            android:fontFamily="@font/figtree_bold"
+                            android:maxLines="1"
+                            android:text="@string/story_ha_name"
+                            android:textColor="@color/white"
+                            android:textSize="14sp" />
+                    </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:background="@color/section_band" />
+
+            <!-- ===== Post: Lina Marsh ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="17dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="8dp">
+
+                <include
+                    layout="@layout/include_post_author"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1" />
+
+                <ImageView
+                    android:id="@+id/btnPostMore"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_more_options"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_more_horiz"
+                    app:tint="@color/text_icon" />
+
+                <ImageView
+                    android:id="@+id/btnHidePost"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="4dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_hide_post"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_close"
+                    app:tint="@color/text_icon" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="17dp"
+                android:layout_marginTop="10dp"
+                android:lineSpacingExtra="2dp"
+                android:text="@string/post_lm_body"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <!-- Photo grid: 1 tall photo left, 2 stacked right, "+4" over the last one -->
+            <LinearLayout
+                android:id="@+id/postPhotos"
+                android:layout_width="match_parent"
+                android:layout_height="260dp"
+                android:layout_marginTop="12dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:contentDescription="@string/cd_post_photo"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img_beach_tall" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="3dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:contentDescription="@string/cd_post_photo"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/img_lagoon" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="3dp"
+                        android:layout_weight="1">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="@string/cd_post_photo"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/img_dusk_hills" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:fontFamily="@font/figtree_extrabold"
+                            android:text="@string/post_lm_more_photos"
+                            android:textColor="@color/white"
+                            android:textSize="30sp" />
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Reactions summary + counts -->
+            <LinearLayout
+                android:id="@+id/postStats"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="17dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:background="@drawable/bg_react_small"
+                    android:importantForAccessibility="no"
+                    android:padding="1.5dp"
+                    android:src="@drawable/ic_react_like" />
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginStart="-4dp"
+                    android:background="@drawable/bg_react_small"
+                    android:importantForAccessibility="no"
+                    android:padding="1.5dp"
+                    android:src="@drawable/ic_react_love" />
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginStart="-4dp"
+                    android:background="@drawable/bg_react_small"
+                    android:importantForAccessibility="no"
+                    android:padding="1.5dp"
+                    android:src="@drawable/ic_react_haha" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/post_lm_reacted_by"
+                    android:textColor="@color/text_icon"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:maxLines="1"
+                    android:text="@string/post_lm_counts"
+                    android:textColor="@color/text_icon"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <include layout="@layout/include_post_actions" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:background="@color/section_band" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
