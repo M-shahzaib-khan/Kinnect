@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 05 · Reaction picker
+     The post is shown as usual, a 30% black scrim dims everything, and the reaction bar floats
+     on top, centred on the bottom edge of the photo. "Love" is raised with its label above it.
+     All children sit in one ConstraintLayout so the scrim can cover the whole page and the bar
+     can be anchored to the photo. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/scrim_on_white"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    tools:context=".ReactionPickerActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/section_bg"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- ===== Header ===== -->
+        <LinearLayout
+            android:id="@+id/header"
+            android:layout_width="0dp"
+            android:layout_height="57dp"
+            android:background="@color/surface"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_back"
+                android:padding="8dp"
+                android:src="@drawable/ic_chevron_left"
+                app:tint="@color/text_primary" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:fontFamily="@font/figtree_extrabold"
+                android:text="@string/post_lm_title"
+                android:textColor="@color/text_primary"
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/headerDivider"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@color/divider"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/header" />
+
+        <!-- ===== Post: author + text ===== -->
+        <LinearLayout
+            android:id="@+id/postTop"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@color/surface"
+            android:orientation="vertical"
+            android:paddingHorizontal="17dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/headerDivider">
+
+            <include layout="@layout/include_post_author" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:lineSpacingExtra="2dp"
+                android:text="@string/post_lm_body"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/ivPostPhoto"
+            android:layout_width="0dp"
+            android:layout_height="330dp"
+            android:contentDescription="@string/cd_post_photo"
+            android:scaleType="centerCrop"
+            android:src="@drawable/img_beach_wide"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/postTop" />
+
+        <!-- ===== Post: stats + actions ===== -->
+        <LinearLayout
+            android:id="@+id/postBottom"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@color/surface"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ivPostPhoto">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="17dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:background="@drawable/bg_react_small"
+                    android:importantForAccessibility="no"
+                    android:padding="1.5dp"
+                    android:src="@drawable/ic_react_like" />
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginStart="-4dp"
+                    android:background="@drawable/bg_react_small"
+                    android:importantForAccessibility="no"
+                    android:padding="1.5dp"
+                    android:src="@drawable/ic_react_love" />
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginStart="-4dp"
+                    android:background="@drawable/bg_react_small"
+                    android:importantForAccessibility="no"
+                    android:padding="1.5dp"
+                    android:src="@drawable/ic_react_haha" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/post_lm_reacted_by_full"
+                    android:textColor="@color/text_icon"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:maxLines="1"
+                    android:text="@string/post_lm_comment_count"
+                    android:textColor="@color/text_icon"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <include layout="@layout/include_post_actions" />
+        </LinearLayout>
+
+        <View
+            android:id="@+id/band"
+            android:layout_width="0dp"
+            android:layout_height="8dp"
+            android:background="@color/section_band"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/postBottom" />
+
+        <!-- ===== Comments ===== -->
+        <LinearLayout
+            android:id="@+id/comments"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@color/surface"
+            android:orientation="vertical"
+            android:paddingHorizontal="17dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="12dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/band">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Kinnect.SectionTitle"
+                    android:text="@string/most_relevant" />
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="6dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_chevron_down"
+                    app:tint="@color/text_primary" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="@drawable/bg_circle_avatar"
+                    android:backgroundTint="@color/avatar_ak"
+                    android:fontFamily="@font/figtree_bold"
+                    android:gravity="center"
+                    android:text="@string/comment_ak_initials"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_comment_bubble"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/figtree_bold"
+                        android:text="@string/comment_ak_name"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="1dp"
+                        android:text="@string/comment_ak_text"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ===== Scrim: dims the page; tapping it closes the picker ===== -->
+        <View
+            android:id="@+id/scrim"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@color/scrim"
+            android:clickable="true"
+            android:contentDescription="@string/cd_close_reactions"
+            android:focusable="true"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- ===== Reaction bar, centred on the photo's bottom edge ===== -->
+        <LinearLayout
+            android:id="@+id/reactionPill"
+            android:layout_width="wrap_content"
+            android:layout_height="56dp"
+            android:layout_marginStart="15dp"
+            android:background="@drawable/bg_reaction_pill"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:elevation="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp"
+            android:translationY="-9dp"
+            app:layout_constraintBottom_toBottomOf="@id/ivPostPhoto"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ivPostPhoto">
+
+            <ImageView
+                android:id="@+id/reactLike"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:contentDescription="@string/reaction_like"
+                android:src="@drawable/ic_react_like" />
+
+            <!-- Highlighted reaction: bigger and lifted out of the bar -->
+            <ImageView
+                android:id="@+id/reactLove"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="11dp"
+                android:contentDescription="@string/reaction_love"
+                android:src="@drawable/ic_react_love"
+                android:translationY="-18dp" />
+
+            <ImageView
+                android:id="@+id/reactHaha"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="11dp"
+                android:contentDescription="@string/reaction_haha"
+                android:src="@drawable/ic_react_haha" />
+
+            <ImageView
+                android:id="@+id/reactWow"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="12dp"
+                android:contentDescription="@string/reaction_wow"
+                android:src="@drawable/ic_react_wow" />
+
+            <ImageView
+                android:id="@+id/reactSad"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="12dp"
+                android:contentDescription="@string/reaction_sad"
+                android:src="@drawable/ic_react_sad" />
+
+            <ImageView
+                android:id="@+id/reactAngry"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="12dp"
+                android:contentDescription="@string/reaction_angry"
+                android:src="@drawable/ic_react_angry" />
+        </LinearLayout>
+
+        <!-- "Love" label above the lifted emoji -->
+        <TextView
+            android:layout_width="48dp"
+            android:layout_height="22dp"
+            android:layout_marginStart="62dp"
+            android:layout_marginBottom="24dp"
+            android:background="@drawable/bg_tooltip"
+            android:elevation="8dp"
+            android:fontFamily="@font/figtree_bold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="@string/reaction_love"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:translationY="-9dp"
+            app:layout_constraintBottom_toTopOf="@id/reactionPill"
+            app:layout_constraintStart_toStartOf="@id/reactionPill" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
