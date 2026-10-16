@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 08 · Photo picker
+     Large preview of the last tapped photo, a 4-column gallery grid (tiles are added in
+     PhotoPickerActivity from item_gallery_tile.xml) and Gallery / Photo / Video tabs at the bottom. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".PhotoPickerActivity">
+
+    <!-- ===== Header: Cancel, album, Next (count) ===== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="57dp"
+        android:paddingHorizontal="13dp">
+
+        <TextView
+            android:id="@+id/btnCancel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:padding="4dp"
+            android:text="@string/cancel"
+            android:textColor="@color/text_primary"
+            android:textSize="17sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <LinearLayout
+            android:id="@+id/btnAlbum"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/figtree_extrabold"
+                android:text="@string/recents"
+                android:textColor="@color/text_primary"
+                android:textSize="20sp" />
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginStart="6dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chevron_down"
+                app:tint="@color/text_primary" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btnNext"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:fontFamily="@font/figtree_bold"
+            android:padding="4dp"
+            android:textColor="@color/primary_teal"
+            android:textSize="17sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="Next (2)" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ===== Preview with overlay buttons ===== -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="328dp">
+
+                <ImageView
+                    android:id="@+id/ivPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/cd_post_photo"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img_beach_wide" />
+
+                <ImageView
+                    android:id="@+id/btnExpand"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="bottom|start"
+                    android:layout_margin="13dp"
+                    android:background="@drawable/bg_dark_circle"
+                    android:contentDescription="@string/cd_expand_preview"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_expand"
+                    app:tint="@color/white" />
+
+                <LinearLayout
+                    android:id="@+id/btnSelectMultiple"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_gravity="bottom|end"
+                    android:layout_margin="13dp"
+                    android:background="@drawable/bg_primary_button"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_copy"
+                        app:tint="@color/white" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:fontFamily="@font/figtree_bold"
+                        android:letterSpacing="0.06"
+                        android:text="@string/select_multiple"
+                        android:textColor="@color/white"
+                        android:textSize="15sp" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- ===== Gallery grid (filled in code) ===== -->
+            <GridLayout
+                android:id="@+id/galleryGrid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:columnCount="4"
+                android:useDefaultMargins="false" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ===== Source tabs; the teal bar sits on top of the active tab ===== -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
+    <LinearLayout
+        android:id="@+id/sourceTabs"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:id="@+id/tabGallery"
+            style="@style/Kinnect.SourceTab">
+
+            <View style="@style/Kinnect.SourceTabIndicator" />
+
+            <TextView
+                style="@style/Kinnect.SourceTabLabel"
+                android:text="@string/tab_gallery"
+                android:textColor="@color/primary_teal" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/tabPhoto"
+            style="@style/Kinnect.SourceTab">
+
+            <View
+                style="@style/Kinnect.SourceTabIndicator"
+                android:visibility="invisible" />
+
+            <TextView
+                style="@style/Kinnect.SourceTabLabel"
+                android:text="@string/tab_photo" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/tabVideo"
+            style="@style/Kinnect.SourceTab">
+
+            <View
+                style="@style/Kinnect.SourceTabIndicator"
+                android:visibility="invisible" />
+
+            <TextView
+                style="@style/Kinnect.SourceTabLabel"
+                android:text="@string/tab_video" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

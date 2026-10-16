@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 07 · Create post
+     Header stays fixed; the draft, colour swatches and the options sheet scroll together so
+     everything is reachable in landscape. The Space pushes the sheet to the bottom on tall screens. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".CreatePostActivity">
+
+    <!-- ===== Header: close, title, Post ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="57dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="13dp">
+
+        <ImageView
+            android:id="@+id/btnClose"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_close"
+            android:padding="8dp"
+            android:src="@drawable/ic_close"
+            app:tint="@color/text_primary" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/figtree_extrabold"
+            android:text="@string/create_post"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp" />
+
+        <Button
+            android:id="@+id/btnPost"
+            style="@style/Kinnect.PrimaryButton"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:minWidth="67dp"
+            android:minHeight="0dp"
+            android:paddingHorizontal="18dp"
+            android:text="@string/post"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ===== Author + audience chips ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="17dp"
+                android:paddingTop="15dp">
+
+                <TextView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_circle_avatar"
+                    android:fontFamily="@font/figtree_bold"
+                    android:gravity="center"
+                    android:text="@string/my_initials"
+                    android:textColor="@color/white"
+                    android:textSize="18sp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/figtree_bold"
+                        android:text="@string/my_name"
+                        android:textColor="@color/text_primary"
+                        android:textSize="17sp" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/chipAudience"
+                            android:layout_width="wrap_content"
+                            android:layout_height="28dp"
+                            android:background="@drawable/bg_audience_chip"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="9dp">
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_globe"
+                                app:tint="@color/primary_teal" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:fontFamily="@font/figtree_bold"
+                                android:text="@string/audience_public"
+                                android:textColor="@color/primary_teal"
+                                android:textSize="15sp" />
+
+                            <ImageView
+                                android:layout_width="14dp"
+                                android:layout_height="14dp"
+                                android:layout_marginStart="6dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_chevron_down"
+                                app:tint="@color/primary_teal" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/chipAlbum"
+                            android:layout_width="wrap_content"
+                            android:layout_height="28dp"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/bg_audience_chip"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="9dp">
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_plus"
+                                app:tint="@color/primary_teal" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:fontFamily="@font/figtree_bold"
+                                android:text="@string/album"
+                                android:textColor="@color/primary_teal"
+                                android:textSize="15sp" />
+
+                            <ImageView
+                                android:layout_width="14dp"
+                                android:layout_height="14dp"
+                                android:layout_marginStart="6dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_chevron_down"
+                                app:tint="@color/primary_teal" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ===== Draft text; the frame behind it takes the chosen background colour ===== -->
+            <FrameLayout
+                android:id="@+id/postCanvas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp">
+
+                <EditText
+                    android:id="@+id/etPostText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:gravity="top|start"
+                    android:hint="@string/post_hint"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:lineSpacingExtra="3dp"
+                    android:paddingHorizontal="17dp"
+                    android:paddingVertical="2dp"
+                    android:text="@string/post_draft"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_secondary"
+                    android:textSize="24sp" />
+            </FrameLayout>
+
+            <!-- ===== Background swatches ===== -->
+            <LinearLayout
+                android:id="@+id/swatches"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="44dp"
+                android:orientation="horizontal"
+                android:paddingHorizontal="17dp">
+
+                <TextView
+                    android:id="@+id/swatchPlain"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:background="@drawable/bg_swatch_plain"
+                    android:contentDescription="@string/cd_swatch_plain"
+                    android:fontFamily="@font/figtree_bold"
+                    android:gravity="center"
+                    android:text="@string/swatch_plain"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp" />
+
+                <View
+                    style="@style/Kinnect.Swatch"
+                    android:backgroundTint="@color/primary_teal" />
+
+                <View
+                    style="@style/Kinnect.Swatch"
+                    android:backgroundTint="@color/accent_rust" />
+
+                <View
+                    style="@style/Kinnect.Swatch"
+                    android:backgroundTint="@color/avatar_si" />
+
+                <View
+                    style="@style/Kinnect.Swatch"
+                    android:backgroundTint="@color/swatch_green" />
+
+                <View
+                    style="@style/Kinnect.Swatch"
+                    android:backgroundTint="@color/swatch_amber" />
+
+                <View
+                    style="@style/Kinnect.Swatch"
+                    android:backgroundTint="@color/avatar_lm" />
+
+                <View
+                    style="@style/Kinnect.Swatch"
+                    android:backgroundTint="@color/text_primary" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:minHeight="32dp" />
+
+            <!-- ===== Options sheet ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_sheet"
+                android:elevation="16dp"
+                android:orientation="vertical"
+                android:paddingBottom="10dp">
+
+                <View
+                    android:layout_width="40dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_sheet_handle" />
+
+                <LinearLayout
+                    android:id="@+id/optPhotoVideo"
+                    style="@style/Kinnect.SheetRow">
+
+                    <ImageView
+                        style="@style/Kinnect.SheetIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_image"
+                        app:tint="@color/primary_teal" />
+
+                    <TextView
+                        style="@style/Kinnect.SheetLabel"
+                        android:text="@string/action_photo_video" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/optTagPeople"
+                    style="@style/Kinnect.SheetRow">
+
+                    <ImageView
+                        style="@style/Kinnect.SheetIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_tag"
+                        app:tint="@color/icon_steel" />
+
+                    <TextView
+                        style="@style/Kinnect.SheetLabel"
+                        android:text="@string/action_tag_people" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/optFeeling"
+                    style="@style/Kinnect.SheetRow">
+
+                    <ImageView
+                        style="@style/Kinnect.SheetIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_smiley"
+                        app:tint="@color/react_amber" />
+
+                    <TextView
+                        style="@style/Kinnect.SheetLabel"
+                        android:text="@string/action_feeling" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/optCheckIn"
+                    style="@style/Kinnect.SheetRow">
+
+                    <ImageView
+                        style="@style/Kinnect.SheetIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_pin"
+                        app:tint="@color/accent_rust" />
+
+                    <TextView
+                        style="@style/Kinnect.SheetLabel"
+                        android:text="@string/action_check_in" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/optLiveVideo"
+                    style="@style/Kinnect.SheetRow">
+
+                    <ImageView
+                        style="@style/Kinnect.SheetIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_video"
+                        app:tint="@color/icon_maroon" />
+
+                    <TextView
+                        style="@style/Kinnect.SheetLabel"
+                        android:text="@string/action_live_video" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/optCamera"
+                    style="@style/Kinnect.SheetRow">
+
+                    <ImageView
+                        style="@style/Kinnect.SheetIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_camera_outline"
+                        app:tint="@color/primary_teal" />
+
+                    <TextView
+                        style="@style/Kinnect.SheetLabel"
+                        android:text="@string/action_camera" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/optCreateEvent"
+                    style="@style/Kinnect.SheetRow">
+
+                    <ImageView
+                        style="@style/Kinnect.SheetIcon"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_calendar"
+                        app:tint="@color/avatar_si" />
+
+                    <TextView
+                        style="@style/Kinnect.SheetLabel"
+                        android:text="@string/action_create_event" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

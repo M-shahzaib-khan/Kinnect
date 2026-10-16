@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One square tile in the Photo picker grid: photo, teal frame when selected,
+     selection ring / number badge (top-right) and an optional video duration (bottom-right). -->
+<com.teamkinnect.i230850_i230692.SquareFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_columnWeight="1"
+    android:layout_margin="1dp"
+    android:foreground="?attr/selectableItemBackground">
+
+    <ImageView
+        android:id="@+id/ivTile"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        tools:src="@drawable/img_tile_beige" />
+
+    <View
+        android:id="@+id/tileFrame"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_tile_selected"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tvBadge"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="7dp"
+        android:background="@drawable/bg_select_ring"
+        android:fontFamily="@font/figtree_bold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:textColor="@color/white"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/tvDuration"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="8dp"
+        android:fontFamily="@font/figtree_bold"
+        android:shadowColor="#80000000"
+        android:shadowRadius="3"
+        android:text="@string/video_duration"
+        android:textColor="@color/white"
+        android:textSize="13sp"
+        android:visibility="gone" />
+</com.teamkinnect.i230850_i230692.SquareFrameLayout>
