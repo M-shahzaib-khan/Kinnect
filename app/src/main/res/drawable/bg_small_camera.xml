@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grey camera button with a white ring, on the cover and the profile avatar -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/surface_muted" />
+    <stroke
+        android:width="2dp"
+        android:color="@color/surface" />
+</shape>

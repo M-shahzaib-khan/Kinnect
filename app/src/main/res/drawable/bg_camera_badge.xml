@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Camera button overlapping the photo placeholder on Sign up -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/primary_teal" />
+    <stroke
+        android:width="2dp"
+        android:color="@color/background" />
+</shape>

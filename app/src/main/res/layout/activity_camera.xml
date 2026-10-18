@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 09 · Camera
+     Rounded viewfinder with settings / close on top and the capture row at the bottom;
+     camera modes sit on the dark band underneath. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/camera_bg"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".CameraActivity">
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        app:cardBackgroundColor="@color/camera_bg"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
+
+        <ImageView
+            android:id="@+id/ivViewfinder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/img_story_full_meadow" />
+
+        <!-- White flash shown briefly when a photo is taken -->
+        <View
+            android:id="@+id/shutterFlash"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:alpha="0"
+            android:background="@color/white" />
+
+        <ImageView
+            android:id="@+id/btnSettings"
+            style="@style/Kinnect.ControlButton"
+            android:layout_gravity="top|start"
+            android:layout_margin="6dp"
+            android:contentDescription="@string/cd_camera_settings"
+            android:src="@drawable/ic_brightness" />
+
+        <ImageView
+            android:id="@+id/btnClose"
+            style="@style/Kinnect.ControlButton"
+            android:layout_gravity="top|end"
+            android:layout_margin="6dp"
+            android:contentDescription="@string/cd_close"
+            android:src="@drawable/ic_close" />
+
+        <!-- Capture row: gallery, flash, shutter, flip, effects in five equal cells -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_marginBottom="22dp"
+            android:baselineAligned="false"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/btnGallery"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/cd_open_gallery"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardCornerRadius="8dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="@color/white"
+                    app:strokeWidth="2dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/img_tile_sea" />
+                </com.google.android.material.card.MaterialCardView>
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1">
+
+                <ImageView
+                    android:id="@+id/btnFlash"
+                    style="@style/Kinnect.ControlButton"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/cd_flash_on"
+                    android:src="@drawable/ic_flash" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1">
+
+                <View
+                    android:id="@+id/btnShutter"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_shutter"
+                    android:clickable="true"
+                    android:contentDescription="@string/cd_take_photo"
+                    android:focusable="true" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1">
+
+                <ImageView
+                    android:id="@+id/btnFlip"
+                    style="@style/Kinnect.ControlButton"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/cd_flip_camera"
+                    android:src="@drawable/ic_flip_camera" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:clipChildren="false">
+
+                <FrameLayout
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_gravity="center"
+                    android:clipChildren="false">
+
+                    <ImageView
+                        android:id="@+id/btnEffects"
+                        style="@style/Kinnect.ControlButton"
+                        android:contentDescription="@string/cd_effects"
+                        android:src="@drawable/ic_smiley" />
+
+                    <!-- New-effects dot on the button's top-right edge -->
+                    <View
+                        android:id="@+id/effectsDot"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="-6dp"
+                        android:layout_marginEnd="-6dp"
+                        android:background="@drawable/bg_badge" />
+                </FrameLayout>
+            </FrameLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Camera modes; the white bar marks the active one -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="110dp"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/modes"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_horizontal"
+            android:orientation="horizontal"
+            android:paddingHorizontal="8dp">
+
+            <LinearLayout style="@style/Kinnect.CameraMode">
+
+                <TextView
+                    style="@style/Kinnect.CameraModeLabel"
+                    android:text="@string/mode_text" />
+
+                <View style="@style/Kinnect.CameraModeIndicator" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Kinnect.CameraMode">
+
+                <TextView
+                    style="@style/Kinnect.CameraModeLabel"
+                    android:text="@string/mode_live" />
+
+                <View style="@style/Kinnect.CameraModeIndicator" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Kinnect.CameraMode">
+
+                <TextView
+                    style="@style/Kinnect.CameraModeLabel"
+                    android:text="@string/mode_story" />
+
+                <View style="@style/Kinnect.CameraModeIndicator" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Kinnect.CameraMode">
+
+                <TextView
+                    style="@style/Kinnect.CameraModeLabel"
+                    android:text="@string/mode_post" />
+
+                <View style="@style/Kinnect.CameraModeIndicator" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Kinnect.CameraMode">
+
+                <TextView
+                    style="@style/Kinnect.CameraModeLabel"
+                    android:text="@string/mode_boomerang" />
+
+                <View style="@style/Kinnect.CameraModeIndicator" />
+            </LinearLayout>
+        </LinearLayout>
+    </HorizontalScrollView>
+</LinearLayout>
