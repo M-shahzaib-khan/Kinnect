@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 10 · Story editor
+     The captured photo with editing tools on top and a draggable text sticker;
+     audience pills and the share arrow sit on the dark band underneath. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/camera_bg"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".StoryEditorActivity">
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        app:cardBackgroundColor="@color/camera_bg"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/canvas"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_story_full_meadow"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Text sticker, slightly tilted; drag it anywhere on the photo -->
+            <TextView
+                android:id="@+id/tvSticker"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:background="@drawable/bg_sticker"
+                android:backgroundTint="@color/accent_rust"
+                android:contentDescription="@string/cd_sticker_hint"
+                android:fontFamily="@font/figtree_extrabold"
+                android:paddingHorizontal="15dp"
+                android:paddingVertical="8dp"
+                android:rotation="2"
+                android:text="@string/story_sticker_text"
+                android:textColor="@color/white"
+                android:textSize="23sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.6" />
+
+            <ImageView
+                android:id="@+id/btnClose"
+                style="@style/Kinnect.ControlButton"
+                android:layout_margin="8dp"
+                android:contentDescription="@string/cd_close"
+                android:src="@drawable/ic_close"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Tools: tag, text, stickers, music, effects -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="8dp"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@+id/btnTag"
+                    style="@style/Kinnect.ControlButton"
+                    android:contentDescription="@string/action_tag_people"
+                    android:src="@drawable/ic_person_add" />
+
+                <TextView
+                    android:id="@+id/btnTextStyle"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_control_circle"
+                    android:contentDescription="@string/cd_text_style"
+                    android:fontFamily="@font/figtree_bold"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:text="@string/swatch_plain"
+                    android:textColor="@color/white"
+                    android:textSize="17sp" />
+
+                <ImageView
+                    android:id="@+id/btnStickers"
+                    style="@style/Kinnect.ControlButton"
+                    android:layout_marginStart="6dp"
+                    android:contentDescription="@string/cd_stickers"
+                    android:src="@drawable/ic_smiley" />
+
+                <ImageView
+                    android:id="@+id/btnMusic"
+                    style="@style/Kinnect.ControlButton"
+                    android:layout_marginStart="6dp"
+                    android:contentDescription="@string/cd_music"
+                    android:src="@drawable/ic_music" />
+
+                <ImageView
+                    android:id="@+id/btnEffects"
+                    style="@style/Kinnect.ControlButton"
+                    android:layout_marginStart="6dp"
+                    android:contentDescription="@string/cd_effects"
+                    android:src="@drawable/ic_sparkle" />
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Audience pills + share arrow -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp">
+
+        <LinearLayout
+            android:id="@+id/btnYourStory"
+            style="@style/Kinnect.StoryPill">
+
+            <TextView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:background="@drawable/bg_circle_avatar"
+                android:fontFamily="@font/figtree_bold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="@string/my_initials"
+                android:textColor="@color/white"
+                android:textSize="9sp" />
+
+            <TextView
+                style="@style/Kinnect.StoryPillLabel"
+                android:text="@string/your_story" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnCloseFriends"
+            style="@style/Kinnect.StoryPill"
+            android:layout_marginStart="8dp">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:background="@drawable/bg_circle_avatar"
+                android:backgroundTint="@color/close_friends_green"
+                android:importantForAccessibility="no"
+                android:padding="5dp"
+                android:src="@drawable/ic_star"
+                app:tint="@color/white" />
+
+            <TextView
+                style="@style/Kinnect.StoryPillLabel"
+                android:text="@string/close_friends" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/btnShare"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_primary_button"
+            android:contentDescription="@string/cd_share_story"
+            android:padding="12dp"
+            android:src="@drawable/ic_arrow_right"
+            app:tint="@color/white" />
+    </LinearLayout>
+</LinearLayout>
