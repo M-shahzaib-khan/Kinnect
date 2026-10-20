@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full-screen meadow illustration used in place of the camera feed and story photos -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="374dp"
+    android:height="726dp"
+    android:viewportWidth="374"
+    android:viewportHeight="726">
+    <path android:fillColor="#CDDAC0" android:pathData="M0,0H374V726H0Z" />
+    <path android:fillColor="#F2EAC6" android:pathData="M347,144a73,73 0,1 1,0 146a73,73 0,1 1,0 -146z" />
+    <path android:fillColor="#94AE7E" android:pathData="M0,416C60,409 120,424 190,474C255,520 310,544 374,541V726H0Z" />
+    <path android:fillColor="#63804E" android:pathData="M0,555C80,544 170,557 260,601C305,623 345,639 374,649V726H0Z" />
+</vector>

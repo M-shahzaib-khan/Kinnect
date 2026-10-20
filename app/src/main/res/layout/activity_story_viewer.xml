@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 11 · Story viewer
+     Someone else's story: progress segments and author header over the photo,
+     message field and quick reactions on the dark band underneath. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/camera_bg"
+    android:clipChildren="false"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".StoryViewerActivity">
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        app:cardBackgroundColor="@color/camera_bg"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/ivStory"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_story_full_night"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Tap zones: left half goes back, right half goes forward, hold to pause -->
+            <View
+                android:id="@+id/tapPrevious"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/tapNext"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <View
+                android:id="@+id/tapNext"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tapPrevious"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvSticker"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_sticker"
+                android:fontFamily="@font/figtree_extrabold"
+                android:paddingHorizontal="18dp"
+                android:paddingVertical="9dp"
+                android:rotation="-3"
+                android:text="@string/story_of_frame_3"
+                android:textColor="@color/text_primary"
+                android:textSize="23sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.45" />
+
+            <!-- One segment per story frame, filled in code -->
+            <LinearLayout
+                android:id="@+id/progressBars"
+                android:layout_width="0dp"
+                android:layout_height="3dp"
+                android:layout_marginHorizontal="10dp"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvAuthorAvatar"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_circle_avatar"
+                android:backgroundTint="@color/avatar_of"
+                android:fontFamily="@font/figtree_bold"
+                android:gravity="center"
+                android:text="@string/story_of_initials"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/progressBars" />
+
+            <TextView
+                android:id="@+id/tvAuthorName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/figtree_bold"
+                android:includeFontPadding="false"
+                android:text="@string/story_of_name"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                app:layout_constraintBottom_toTopOf="@id/tvStoryTime"
+                app:layout_constraintStart_toEndOf="@id/tvAuthorAvatar"
+                app:layout_constraintTop_toTopOf="@id/tvAuthorAvatar"
+                app:layout_constraintVertical_chainStyle="packed" />
+
+            <TextView
+                android:id="@+id/tvStoryTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                app:drawableEndCompat="@drawable/ic_globe"
+                android:drawablePadding="3dp"
+                app:drawableTint="@color/white"
+                android:includeFontPadding="false"
+                android:text="@string/story_of_time"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                app:layout_constraintBottom_toBottomOf="@id/tvAuthorAvatar"
+                app:layout_constraintStart_toStartOf="@id/tvAuthorName"
+                app:layout_constraintTop_toBottomOf="@id/tvAuthorName" />
+
+            <ImageView
+                android:id="@+id/btnClose"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_close"
+                android:padding="8dp"
+                android:src="@drawable/ic_close"
+                app:layout_constraintBottom_toBottomOf="@id/tvAuthorAvatar"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/tvAuthorAvatar"
+                app:tint="@color/white" />
+
+            <ImageView
+                android:id="@+id/btnMore"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_more_options"
+                android:padding="10dp"
+                android:src="@drawable/ic_more_horiz"
+                app:layout_constraintBottom_toBottomOf="@id/tvAuthorAvatar"
+                app:layout_constraintEnd_toStartOf="@id/btnClose"
+                app:layout_constraintTop_toTopOf="@id/tvAuthorAvatar"
+                app:tint="@color/white" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Reply field + quick reactions -->
+    <LinearLayout
+        android:id="@+id/replyBar"
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:clipChildren="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="16dp">
+
+        <EditText
+            android:id="@+id/etMessage"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1"
+            android:autofillHints=""
+            android:background="@drawable/bg_message_field"
+            android:hint="@string/send_message"
+            android:imeOptions="actionSend"
+            android:inputType="textShortMessage|textCapSentences"
+            android:maxLines="1"
+            android:paddingHorizontal="18dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/message_hint"
+            android:textSize="16sp" />
+
+        <ImageView
+            android:id="@+id/btnReactLike"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="14dp"
+            android:contentDescription="@string/reaction_like"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_react_like" />
+
+        <ImageView
+            android:id="@+id/btnReactLove"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="18dp"
+            android:contentDescription="@string/reaction_love"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_react_love" />
+
+        <ImageView
+            android:id="@+id/btnReactHaha"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginStart="18dp"
+            android:contentDescription="@string/reaction_haha"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_react_haha" />
+    </LinearLayout>
+</LinearLayout>

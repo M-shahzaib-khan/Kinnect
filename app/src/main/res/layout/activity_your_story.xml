@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 12 · Your story
+     Your own story playing: progress, header and floating hearts over the photo;
+     viewers and story actions on the dark band underneath. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/camera_bg"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".YourStoryActivity">
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        app:cardBackgroundColor="@color/camera_bg"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/storyCanvas"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_story_full_meadow"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Same sticker and position as in the Story editor -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:background="@drawable/bg_sticker"
+                android:backgroundTint="@color/accent_rust"
+                android:fontFamily="@font/figtree_extrabold"
+                android:paddingHorizontal="15dp"
+                android:paddingVertical="8dp"
+                android:rotation="2"
+                android:text="@string/story_sticker_text"
+                android:textColor="@color/white"
+                android:textSize="23sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.6" />
+
+            <!-- Hearts from viewers drift up from here -->
+            <FrameLayout
+                android:id="@+id/heartLane"
+                android:layout_width="64dp"
+                android:layout_height="0dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginBottom="20dp"
+                android:importantForAccessibility="noHideDescendants"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintHeight_percent="0.45"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <ProgressBar
+                android:id="@+id/storyProgress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="0dp"
+                android:layout_height="3dp"
+                android:layout_marginHorizontal="10dp"
+                android:layout_marginTop="10dp"
+                android:max="1000"
+                android:progressDrawable="@drawable/bg_story_progress"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvMyAvatar"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_circle_avatar"
+                android:fontFamily="@font/figtree_bold"
+                android:gravity="center"
+                android:text="@string/my_initials"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/storyProgress" />
+
+            <TextView
+                android:id="@+id/tvStoryTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/figtree_bold"
+                android:includeFontPadding="false"
+                android:text="@string/your_story"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                app:layout_constraintBottom_toTopOf="@id/tvStoryMeta"
+                app:layout_constraintStart_toEndOf="@id/tvMyAvatar"
+                app:layout_constraintTop_toTopOf="@id/tvMyAvatar"
+                app:layout_constraintVertical_chainStyle="packed" />
+
+            <TextView
+                android:id="@+id/tvStoryMeta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:includeFontPadding="false"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                app:layout_constraintBottom_toBottomOf="@id/tvMyAvatar"
+                app:layout_constraintStart_toStartOf="@id/tvStoryTitle"
+                app:layout_constraintTop_toBottomOf="@id/tvStoryTitle"
+                tools:text="11h · Close friends" />
+
+            <ImageView
+                android:id="@+id/btnClose"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_close"
+                android:padding="8dp"
+                android:src="@drawable/ic_close"
+                app:layout_constraintBottom_toBottomOf="@id/tvMyAvatar"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@id/tvMyAvatar"
+                app:tint="@color/white" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Viewers + story actions -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="96dp"
+        android:orientation="horizontal"
+        android:paddingHorizontal="6dp">
+
+        <LinearLayout
+            android:id="@+id/btnSeenBy"
+            style="@style/Kinnect.StoryAction"
+            android:layout_weight="1.4"
+            android:contentDescription="@string/cd_seen_by">
+
+            <!-- Three overlapping viewer avatars -->
+            <FrameLayout
+                android:layout_width="62dp"
+                android:layout_height="26dp"
+                android:importantForAccessibility="noHideDescendants">
+
+                <TextView
+                    style="@style/Kinnect.SeenAvatar"
+                    android:backgroundTint="@color/avatar_ak"
+                    android:text="@string/comment_ak_initials" />
+
+                <TextView
+                    style="@style/Kinnect.SeenAvatar"
+                    android:layout_marginStart="18dp"
+                    android:backgroundTint="@color/avatar_lm"
+                    android:text="@string/post_lm_initials" />
+
+                <TextView
+                    style="@style/Kinnect.SeenAvatar"
+                    android:layout_marginStart="36dp"
+                    android:backgroundTint="@color/avatar_of"
+                    android:text="@string/story_of_initials" />
+            </FrameLayout>
+
+            <TextView
+                style="@style/Kinnect.StoryActionLabel"
+                android:importantForAccessibility="no"
+                android:text="@string/seen_by" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnCreate"
+            style="@style/Kinnect.StoryAction">
+
+            <ImageView
+                style="@style/Kinnect.StoryActionIcon"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_reel" />
+
+            <TextView
+                style="@style/Kinnect.StoryActionLabel"
+                android:text="@string/story_create" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnHighlight"
+            style="@style/Kinnect.StoryAction">
+
+            <ImageView
+                android:id="@+id/ivHighlight"
+                style="@style/Kinnect.StoryActionIcon"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_heart_outline" />
+
+            <TextView
+                android:id="@+id/tvHighlight"
+                style="@style/Kinnect.StoryActionLabel"
+                android:text="@string/story_highlight" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnSend"
+            style="@style/Kinnect.StoryAction">
+
+            <ImageView
+                style="@style/Kinnect.StoryActionIcon"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_send" />
+
+            <TextView
+                style="@style/Kinnect.StoryActionLabel"
+                android:text="@string/story_send" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btnMore"
+            style="@style/Kinnect.StoryAction">
+
+            <ImageView
+                style="@style/Kinnect.StoryActionIcon"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_more_horiz" />
+
+            <TextView
+                style="@style/Kinnect.StoryActionLabel"
+                android:text="@string/story_more" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

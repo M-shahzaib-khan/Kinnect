@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full-screen night illustration used in place of a story photo -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="374dp"
+    android:height="726dp"
+    android:viewportWidth="374"
+    android:viewportHeight="726">
+    <path android:fillColor="#2F3A4B" android:pathData="M0,0H374V726H0Z" />
+    <path android:fillColor="#E8C989" android:pathData="M349,147a74,74 0,1 1,0 148a74,74 0,1 1,0 -148z" />
+    <path android:fillColor="#465670" android:pathData="M0,416C60,409 120,424 190,474C255,520 310,544 374,541V726H0Z" />
+    <path android:fillColor="#1F2533" android:pathData="M0,555C80,544 170,557 260,601C305,623 345,639 374,649V726H0Z" />
+</vector>

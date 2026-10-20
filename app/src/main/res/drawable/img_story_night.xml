@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Landscape illustration used in place of a photo -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="103dp"
+    android:height="175dp"
+    android:viewportWidth="103"
+    android:viewportHeight="175">
+    <path android:fillColor="#2E3A4A" android:pathData="M0,0H103V175H0Z" />
+    <path android:fillColor="#E8C989" android:pathData="M90,37a17,17 0,1 1,0 34a17,17 0,1 1,0 -34z" />
+    <path android:fillColor="#465670" android:pathData="M0,104C22,94 42,97 62,110C78,121 92,126 103,124V175H0Z" />
+    <path android:fillColor="#37465D" android:pathData="M0,128C30,122 62,124 103,132V175H0Z" />
+    <path android:fillColor="#1E2430" android:pathData="M0,131H103V175H0Z" />
+</vector>
