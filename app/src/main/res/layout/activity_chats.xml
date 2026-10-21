@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 20 · Chats
+     Title bar, search and the active-now row on top; conversations scroll underneath;
+     Chats / People / Stories bar at the bottom. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".ChatsActivity">
+
+    <!-- ===== Back / Chats / new message ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="12dp">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_back"
+            android:padding="12dp"
+            android:src="@drawable/ic_chevron_left"
+            app:tint="@color/text_primary" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/figtree_extrabold"
+            android:includeFontPadding="false"
+            android:text="@string/chats_title"
+            android:textColor="@color/text_primary"
+            android:textSize="30sp" />
+
+        <ImageView
+            android:id="@+id/btnNewMessage"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_round_button"
+            android:contentDescription="@string/cd_new_message"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            android:padding="10dp"
+            android:src="@drawable/ic_pencil"
+            app:tint="@color/text_primary" />
+    </LinearLayout>
+
+    <!-- ===== Search ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_search_field"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_search"
+            app:tint="@color/text_icon" />
+
+        <EditText
+            android:id="@+id/etSearch"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:autofillHints=""
+            android:background="@null"
+            android:hint="@string/search_chats_hint"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:maxLines="1"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_secondary"
+            android:textSize="17sp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="12dp">
+
+            <!-- ===== Your note + active now ===== -->
+            <HorizontalScrollView
+                android:id="@+id/activeRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:paddingStart="8dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="8dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/activeList"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/btnYourNote"
+                        android:layout_width="74dp"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackground"
+                        android:contentDescription="@string/cd_add_note"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:background="@drawable/bg_round_button"
+                            android:importantForAccessibility="no"
+                            android:padding="16dp"
+                            android:src="@drawable/ic_plus"
+                            app:tint="@color/text_primary" />
+
+                        <TextView
+                            android:id="@+id/tvYourNote"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="@string/your_note"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- ===== Conversations, filled from ChatsActivity ===== -->
+            <LinearLayout
+                android:id="@+id/chatList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ===== Chats / People / Stories ===== -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/navChats"
+            style="@style/Kinnect.StoryAction">
+
+            <ImageView
+                style="@style/Kinnect.ChatNavIcon"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_messenger" />
+
+            <TextView
+                style="@style/Kinnect.ChatNavLabel"
+                android:text="@string/nav_chats" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navPeople"
+            style="@style/Kinnect.StoryAction">
+
+            <ImageView
+                style="@style/Kinnect.ChatNavIcon"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_friends" />
+
+            <TextView
+                style="@style/Kinnect.ChatNavLabel"
+                android:text="@string/nav_people" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navStories"
+            style="@style/Kinnect.StoryAction">
+
+            <ImageView
+                style="@style/Kinnect.ChatNavIcon"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_reel" />
+
+            <TextView
+                style="@style/Kinnect.ChatNavLabel"
+                android:text="@string/nav_stories" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
