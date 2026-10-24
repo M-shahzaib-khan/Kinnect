@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 14 · Friends
+     Same top bar and tab bar as Home with Friends active; requests scroll underneath. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".FriendsActivity">
+
+    <include layout="@layout/include_tab_top_bar" />
+
+    <!-- ===== Tab bar (Friends active) ===== -->
+    <include layout="@layout/include_tab_bar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <!-- Suggestions / Your friends -->
+            <LinearLayout
+                android:id="@+id/friendFilters"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="14dp">
+
+                <TextView
+                    style="@style/Kinnect.FilterChip"
+                    android:text="@string/suggestions" />
+
+                <TextView
+                    style="@style/Kinnect.FilterChip"
+                    android:text="@string/your_friends" />
+            </LinearLayout>
+
+            <!-- "Friend requests 12" + See all -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="8dp">
+
+                <TextView
+                    android:id="@+id/tvRequestsTitle"
+                    style="@style/Kinnect.ListSection"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    tools:text="Friend requests 12" />
+
+                <TextView
+                    android:id="@+id/btnSeeAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:fontFamily="@font/figtree_semibold"
+                    android:gravity="center"
+                    android:paddingHorizontal="8dp"
+                    android:text="@string/see_all"
+                    android:textColor="@color/primary_teal"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <!-- Filled from FriendsActivity -->
+            <LinearLayout
+                android:id="@+id/requestList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="vertical" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/divider" />
+
+            <TextView
+                style="@style/Kinnect.ListSection"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="18dp"
+                android:text="@string/people_you_may_know" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
