@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 22 · Voice call
+     Teal full-screen call: encryption note on top, pulsing rounded-square avatar with name and timer,
+     chat / mute / hang up / speaker controls at the bottom. -->
+<!-- fillViewport stretches the column to the screen so the Spaces share the extra height;
+     in landscape the column is taller than the screen and scrolls instead of being cut off. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/primary_teal"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    tools:context=".VoiceCallActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="44dp"
+            android:drawablePadding="8dp"
+            android:gravity="center_vertical"
+            android:letterSpacing="0.03"
+            android:text="@string/end_to_end_encrypted"
+            android:textColor="@color/splash_caption"
+            android:textSize="14sp"
+            app:drawableStartCompat="@drawable/ic_lock"
+            app:drawableTint="@color/splash_caption" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="2" />
+
+        <!-- Halo rings pulse gently around the avatar; the frame is 8dp bigger on each side so the
+             grown halo is never clipped -->
+        <FrameLayout
+            android:layout_width="216dp"
+            android:layout_height="216dp">
+
+            <View
+                android:id="@+id/halo"
+                android:layout_width="200dp"
+                android:layout_height="200dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_call_halo" />
+
+            <TextView
+                android:id="@+id/tvAvatar"
+                android:layout_width="156dp"
+                android:layout_height="156dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_call_avatar"
+                android:fontFamily="@font/figtree_extrabold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:textColor="@color/white"
+                android:textSize="54sp"
+                tools:text="AM" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/figtree_extrabold"
+                android:textColor="@color/white"
+                android:textSize="34sp"
+                tools:text="Ammi" />
+
+            <ImageView
+                android:id="@+id/ivFavourite"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_marginStart="10dp"
+                android:contentDescription="@string/cd_favourite"
+                android:src="@drawable/ic_react_love" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFeatureSettings="tnum"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            tools:text="03:12" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="3" />
+
+        <!-- Chat / mute / hang up / speaker -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="56dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/btnChat"
+                style="@style/Kinnect.CallButton"
+                android:contentDescription="@string/cd_open_chat"
+                android:src="@drawable/ic_notes" />
+
+            <ImageView
+                android:id="@+id/btnMute"
+                style="@style/Kinnect.CallButton"
+                android:layout_marginStart="22dp"
+                android:contentDescription="@string/cd_mute"
+                android:src="@drawable/ic_mic" />
+
+            <ImageView
+                android:id="@+id/btnEndCall"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_marginStart="22dp"
+                android:background="@drawable/bg_end_call"
+                android:contentDescription="@string/cd_end_call"
+                android:padding="22dp"
+                android:src="@drawable/ic_phone_end"
+                app:tint="@color/white" />
+
+            <ImageView
+                android:id="@+id/btnSpeaker"
+                style="@style/Kinnect.CallButton"
+                android:layout_marginStart="22dp"
+                android:contentDescription="@string/cd_speaker_on"
+                android:src="@drawable/ic_speaker" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
