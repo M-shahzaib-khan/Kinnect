@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rust "JUST LISTED" tag on a Marketplace photo -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/accent_rust" />
+    <corners android:radius="7dp" />
+</shape>
