@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cover photo illustration on the Profile -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="390dp"
+    android:height="196dp"
+    android:viewportWidth="390"
+    android:viewportHeight="196">
+    <path android:fillColor="#BFD8D7" android:pathData="M0,0H390V196H0Z" />
+    <path android:fillColor="#F1E5C8" android:pathData="M281,-18a39,39 0,1 1,0 78a39,39 0,1 1,0 -78z" />
+    <path android:fillColor="#7EA9A6" android:pathData="M0,184C30,152 70,127 125,125C180,123 215,183 280,189C330,193 362,160 390,131V196H0Z" />
+</vector>

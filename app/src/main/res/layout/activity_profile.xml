@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 15 · Profile
+     Fixed title bar; cover, overlapping avatar, actions, tabs, details and friends scroll underneath. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".ProfileActivity">
+
+    <!-- ===== Title bar ===== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="4dp">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_back"
+            android:padding="12dp"
+            android:src="@drawable/ic_chevron_left"
+            app:tint="@color/text_primary" />
+
+        <TextView
+            android:id="@+id/tvTitleName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/figtree_extrabold"
+            android:maxLines="1"
+            android:text="@string/my_name"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp" />
+
+        <ImageView
+            android:id="@+id/btnSearch"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_search"
+            android:padding="12dp"
+            android:src="@drawable/ic_search"
+            app:tint="@color/text_primary" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <!-- ===== Cover + overlapping avatar ===== -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+
+                <ImageView
+                    android:id="@+id/ivCover"
+                    android:layout_width="0dp"
+                    android:layout_height="196dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img_profile_cover"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageView
+                    android:id="@+id/btnCoverCamera"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_round_button"
+                    android:contentDescription="@string/cd_change_cover"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_camera_outline"
+                    app:layout_constraintBottom_toBottomOf="@id/ivCover"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:tint="@color/text_primary" />
+
+                <!-- Avatar centre sits a little above the cover's bottom edge -->
+                <TextView
+                    android:id="@+id/tvAvatar"
+                    android:layout_width="148dp"
+                    android:layout_height="148dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="116dp"
+                    android:background="@drawable/bg_avatar_ring"
+                    android:fontFamily="@font/figtree_extrabold"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="-0.04"
+                    android:text="@string/my_initials"
+                    android:textColor="@color/white"
+                    android:textSize="54sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageView
+                    android:id="@+id/btnAvatarCamera"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_small_camera"
+                    android:contentDescription="@string/cd_change_profile_photo"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_camera_outline"
+                    app:layout_constraintCircle="@id/tvAvatar"
+                    app:layout_constraintCircleAngle="135"
+                    app:layout_constraintCircleRadius="62dp"
+                    app:tint="@color/text_primary"
+                    tools:ignore="MissingConstraints" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- ===== Name, friends, bio ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp">
+
+                <TextView
+                    android:id="@+id/tvName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/figtree_extrabold"
+                    android:letterSpacing="-0.02"
+                    android:text="@string/my_name"
+                    android:textColor="@color/text_primary"
+                    android:textSize="30sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/profile_friend_count"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/tvBio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/profile_bio"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
+
+                <!-- Add to story / Edit profile / more -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/btnAddToStory"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_teal_button"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_plus"
+                            app:tint="@color/white" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:fontFamily="@font/figtree_bold"
+                            android:maxLines="1"
+                            android:text="@string/add_to_story"
+                            android:textColor="@color/white"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/btnEditProfile"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_muted_button"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_pencil"
+                            app:tint="@color/text_primary" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:fontFamily="@font/figtree_bold"
+                            android:maxLines="1"
+                            android:text="@string/edit_profile"
+                            android:textColor="@color/text_primary"
+                            android:textSize="16sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/btnProfileMore"
+                        android:layout_width="44dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_muted_button"
+                        android:contentDescription="@string/cd_more_options"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_more_horiz"
+                        app:tint="@color/text_primary" />
+                </LinearLayout>
+
+                <!-- Posts / Photos / Videos / Groups -->
+                <LinearLayout
+                    android:id="@+id/profileTabs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Kinnect.TabChip"
+                        android:text="@string/tab_posts" />
+
+                    <TextView
+                        style="@style/Kinnect.TabChip"
+                        android:text="@string/tab_photos" />
+
+                    <TextView
+                        style="@style/Kinnect.TabChip"
+                        android:text="@string/tab_videos" />
+
+                    <TextView
+                        style="@style/Kinnect.TabChip"
+                        android:text="@string/tab_groups" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@color/divider" />
+
+                <!-- ===== Details ===== -->
+                <TextView
+                    style="@style/Kinnect.ListSection"
+                    android:layout_marginTop="18dp"
+                    android:text="@string/details" />
+
+                <TextView
+                    style="@style/Kinnect.DetailRow"
+                    app:drawableStartCompat="@drawable/ic_briefcase"
+                    android:text="@string/detail_work" />
+
+                <TextView
+                    style="@style/Kinnect.DetailRow"
+                    app:drawableStartCompat="@drawable/ic_graduation"
+                    android:text="@string/detail_study" />
+
+                <TextView
+                    style="@style/Kinnect.DetailRow"
+                    app:drawableStartCompat="@drawable/ic_pin"
+                    android:text="@string/detail_lives" />
+
+                <TextView
+                    style="@style/Kinnect.DetailRow"
+                    app:drawableStartCompat="@drawable/ic_clock"
+                    android:text="@string/detail_joined" />
+
+                <!-- ===== Friends ===== -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/Kinnect.ListSection"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="@string/friends_title" />
+
+                    <TextView
+                        android:id="@+id/btnFindFriends"
+                        android:layout_width="wrap_content"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="-8dp"
+                        android:background="?attr/selectableItemBackground"
+                        android:fontFamily="@font/figtree_semibold"
+                        android:gravity="center"
+                        android:paddingHorizontal="8dp"
+                        android:text="@string/find_friends"
+                        android:textColor="@color/primary_teal"
+                        android:textSize="16sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profile_friend_count_plain"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <com.teamkinnect.i230850_i230692.SquareFrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                style="@style/Kinnect.FriendTile"
+                                android:backgroundTint="@color/avatar_lm"
+                                android:text="@string/post_lm_initials" />
+                        </com.teamkinnect.i230850_i230692.SquareFrameLayout>
+
+                        <TextView
+                            style="@style/Kinnect.FriendTileName"
+                            android:text="@string/comment_lm_name" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <com.teamkinnect.i230850_i230692.SquareFrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                style="@style/Kinnect.FriendTile"
+                                android:backgroundTint="@color/avatar_ak"
+                                android:text="@string/comment_ak_initials" />
+                        </com.teamkinnect.i230850_i230692.SquareFrameLayout>
+
+                        <TextView
+                            style="@style/Kinnect.FriendTileName"
+                            android:text="@string/comment_ak_name" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <com.teamkinnect.i230850_i230692.SquareFrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/tileOmar"
+                                style="@style/Kinnect.FriendTile"
+                                android:backgroundTint="@color/avatar_of"
+                                android:text="@string/story_of_initials" />
+                        </com.teamkinnect.i230850_i230692.SquareFrameLayout>
+
+                        <TextView
+                            style="@style/Kinnect.FriendTileName"
+                            android:text="@string/story_of_name" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
