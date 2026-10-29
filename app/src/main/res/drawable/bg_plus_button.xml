@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Teal + button that overlaps the Create story card -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/primary_teal" />
+    <stroke
+        android:width="3dp"
+        android:color="@color/surface" />
+</shape>

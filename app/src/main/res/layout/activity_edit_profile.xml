@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 16 · Edit profile
+     Cancel / title / Save bar on top; photos, public fields and private information scroll underneath. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".EditProfileActivity">
+
+    <!-- ===== Cancel / Edit profile / Save ===== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp">
+
+        <TextView
+            android:id="@+id/btnCancel"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:paddingStart="16dp"
+            android:paddingEnd="12dp"
+            android:text="@string/cancel"
+            android:textColor="@color/text_primary"
+            android:textSize="17sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/figtree_extrabold"
+            android:text="@string/edit_profile"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/btnSave"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackground"
+            android:fontFamily="@font/figtree_bold"
+            android:gravity="center"
+            android:paddingStart="12dp"
+            android:paddingEnd="16dp"
+            android:text="@string/save"
+            android:textColor="@color/primary_teal"
+            android:textSize="17sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:background="@color/divider"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="24dp">
+
+            <!-- ===== Profile picture ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Kinnect.ListSection"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/profile_picture" />
+
+                <TextView
+                    android:id="@+id/btnEditPicture"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="-8dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:fontFamily="@font/figtree_bold"
+                    android:gravity="center"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:text="@string/edit"
+                    android:textColor="@color/primary_teal"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvAvatar"
+                android:layout_width="112dp"
+                android:layout_height="112dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_circle_avatar"
+                android:fontFamily="@font/figtree_extrabold"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.04"
+                tools:text="@string/my_initials"
+                android:textColor="@color/white"
+                android:textSize="40sp" />
+
+            <!-- ===== Cover photo ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Kinnect.ListSection"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/cover_photo" />
+
+                <TextView
+                    android:id="@+id/btnEditCover"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="-8dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:fontFamily="@font/figtree_bold"
+                    android:gravity="center"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:text="@string/edit"
+                    android:textColor="@color/primary_teal"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_marginTop="10dp"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/img_profile_cover" />
+
+                <ImageView
+                    android:id="@+id/btnCoverCamera"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="bottom|end"
+                    android:layout_marginEnd="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_white_circle"
+                    android:contentDescription="@string/cd_change_cover"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_camera_outline"
+                    app:tint="@color/text_primary" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="14dp"
+                android:background="@color/divider" />
+
+            <!-- ===== Public fields ===== -->
+            <LinearLayout
+                style="@style/Kinnect.FormRow"
+                android:layout_marginTop="8dp">
+
+                <TextView
+                    style="@style/Kinnect.FormLabel"
+                    android:labelFor="@id/etName"
+                    android:text="@string/field_name" />
+
+                <EditText
+                    android:id="@+id/etName"
+                    style="@style/Kinnect.FormValue"
+                    android:autofillHints="name"
+                    android:hint="@string/field_name"
+                    android:inputType="textPersonName|textCapWords"
+                    tools:text="@string/my_name" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Kinnect.FormRow">
+
+                <TextView
+                    style="@style/Kinnect.FormLabel"
+                    android:labelFor="@id/etUsername"
+                    android:text="@string/field_username" />
+
+                <EditText
+                    android:id="@+id/etUsername"
+                    style="@style/Kinnect.FormValue"
+                    android:autofillHints="username"
+                    android:hint="@string/field_username"
+                    android:inputType="textNoSuggestions"
+                    tools:text="@string/my_username" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Kinnect.FormRow">
+
+                <TextView
+                    style="@style/Kinnect.FormLabel"
+                    android:text="@string/field_website" />
+
+                <EditText
+                    android:id="@+id/etWebsite"
+                    style="@style/Kinnect.FormValue"
+                    android:autofillHints=""
+                    android:hint="@string/field_website"
+                    android:inputType="textUri" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Kinnect.FormRow">
+
+                <TextView
+                    style="@style/Kinnect.FormLabel"
+                    android:labelFor="@id/etBio"
+                    android:text="@string/field_bio" />
+
+                <EditText
+                    android:id="@+id/etBio"
+                    style="@style/Kinnect.FormValue"
+                    android:autofillHints=""
+                    android:hint="@string/field_bio"
+                    android:inputType="textCapSentences"
+                    tools:text="@string/profile_bio" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnProfessional"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginTop="10dp"
+                android:background="?attr/selectableItemBackground"
+                android:fontFamily="@font/figtree_bold"
+                android:gravity="center_vertical"
+                android:text="@string/switch_professional"
+                android:textColor="@color/primary_teal"
+                android:textSize="16sp" />
+
+            <!-- ===== Private information ===== -->
+            <TextView
+                style="@style/Kinnect.ListSection"
+                android:layout_marginTop="12dp"
+                android:text="@string/private_information" />
+
+            <LinearLayout
+                style="@style/Kinnect.FormRow"
+                android:layout_marginTop="8dp">
+
+                <TextView
+                    style="@style/Kinnect.FormLabel"
+                    android:labelFor="@id/etEmail"
+                    android:text="@string/field_email" />
+
+                <EditText
+                    android:id="@+id/etEmail"
+                    style="@style/Kinnect.FormValue"
+                    android:autofillHints="emailAddress"
+                    android:focusable="false"
+                    android:inputType="none"
+                    tools:text="@string/sample_email" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Kinnect.FormRow">
+
+                <TextView
+                    style="@style/Kinnect.FormLabel"
+                    android:labelFor="@id/etPhone"
+                    android:text="@string/field_phone" />
+
+                <EditText
+                    android:id="@+id/etPhone"
+                    style="@style/Kinnect.FormValue"
+                    android:autofillHints="phone"
+                    android:hint="@string/field_phone"
+                    android:inputType="phone"
+                    tools:text="@string/my_phone" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/Kinnect.FormRow">
+
+                <TextView
+                    style="@style/Kinnect.FormLabel"
+                    android:text="@string/field_gender" />
+
+                <!-- Opens a Female / Male / Custom menu -->
+                <TextView
+                    android:id="@+id/tvGender"
+                    style="@style/Kinnect.FormValue"
+                    android:drawablePadding="8dp"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:hint="@string/field_gender"
+                    app:drawableEndCompat="@drawable/ic_chevron_down"
+                    app:drawableTint="@color/text_icon" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
