@@ -1,68 +1,57 @@
-# Kinnect
+# 🔗 Kinnect
 
-SMD Assignment 1 — the 23 screens of the Kinnect UI (`app/src/main/keepRules/Kinnect_UI.pdf`) built as an Android app in Kotlin with XML layouts.
+A **social networking Android app** built in **Kotlin** with a **Firebase** backend. Kinnect brings together a Facebook/Instagram-style feed, stories, chat, friends and a marketplace in one app, with 23 fully designed screens.
 
-| | |
-|---|---|
-| Student | Shahzaib Khan |
-| Roll number | i230850 |
-| Section | A |
-| Package | `com.shahzaibkhan.i230850` |
-| Min / target SDK | 24 / 37 |
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)
+![Android](https://img.shields.io/badge/Android-minSDK_24-3DDC84?logo=android&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Auth_%2B_Realtime_DB-FFCA28?logo=firebase&logoColor=black)
+![Material](https://img.shields.io/badge/UI-Material_Design-757575)
 
-## Build and run
+## ✨ What's inside
 
-Open the project in Android Studio and run the `app` configuration, or from a terminal:
+### Firebase backend (live)
+- **Authentication** — email/password sign-up and log-in with Firebase Auth, input validation, and a "recent login" quick-access card
+- **User profiles** — stored in Firebase Realtime Database; edit your name, bio, website, phone, gender and birthday
+- **Unique usernames** — enforced in the database via a dedicated `usernames` index and security rules
+- **Online presence** — real-time online/offline status and last-seen, kept accurate with `onDisconnect` handlers and app-lifecycle tracking
+- **Security rules** — signed-in users can read profiles, but only write their own (`database.rules.json`)
 
+### App screens (23)
+Splash · Log in · Sign up · Home feed with stories · Reaction picker · Comments (threaded replies) · Create post · Photo picker · Camera · Story editor (stickers, music, brightness) · Story viewer · Your story · Search (recent searches, filter chips) · Friends & requests · Profile · Edit profile · Other user's profile · Notifications · Menu · Chats · One-to-one chat · Voice call · Marketplace
+
+> **Status:** authentication, profiles, usernames and presence are wired to Firebase. The feed, stories, chat, marketplace and similar screens are implemented as complete UI with sample content and are the next part to connect to the backend.
+
+## 🏗️ Tech stack
+- **Kotlin**, XML layouts, Material Components
+- **Firebase Authentication** and **Realtime Database**
+- Android Lifecycle (`ProcessLifecycleOwner`) for presence
+- Gradle (Kotlin DSL) with version catalog
+- **Espresso** instrumented tests for key navigation flows
+
+## 📁 Structure
 ```
-./gradlew assembleDebug
+app/src/main/java/.../
+├── Backend.kt        Firebase access, User model, session helpers
+├── Presence.kt       Online / last-seen tracking
+├── KinnectApp.kt     Application class
+├── *Activity.kt      One activity per screen
+└── TabBar.kt         Shared bottom tab bar
+app/src/main/res/     Layouts, drawables, Figtree font, themes
+database.rules.json   Realtime Database security rules
 ```
 
-The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+## 🛠️ Run it yourself
+The Firebase config file is not committed, so you connect your own free Firebase project:
 
-## Screens
+1. Create a project at the [Firebase console](https://console.firebase.google.com/).
+2. Add an **Android app** with package name `com.teamkinnect.i230850_i230692` and download `google-services.json` into the `app/` folder.
+3. Enable **Authentication → Email/Password**.
+4. Create a **Realtime Database** and paste in the rules from `database.rules.json`.
+5. Open the project in Android Studio and run the `app` configuration (or `./gradlew assembleDebug`).
 
-Every screen is its own activity and can be reached from the launcher by tapping through the app.
+**Requirements:** Android Studio, JDK 17+, an emulator or device on Android 7.0 (API 24) or newer.
 
-| # | Screen | Activity | How to get there |
-|---|---|---|---|
-| 01 | Splash | `SplashActivity` | Launcher (opens Log in automatically) |
-| 02 | Log in | `LoginActivity` | After the splash |
-| 03 | Sign up | `SignUpActivity` | Log in → Create new account |
-| 04 | Home | `HomeActivity` | Log in → Log in (or the recent-login card) |
-| 05 | Reaction picker | `ReactionPickerActivity` | Home → long-press Like on a post |
-| 06 | Comments | `CommentsActivity` | Home → Comment, or "86 comments" |
-| 07 | Create post | `CreatePostActivity` | Home → "What's on your mind?" |
-| 08 | Photo picker | `PhotoPickerActivity` | Create post → Photo/video |
-| 09 | Camera | `CameraActivity` | Home → Create story, or Create post → Camera |
-| 10 | Story editor | `StoryEditorActivity` | Camera → shutter |
-| 11 | Story viewer | `StoryViewerActivity` | Home → Omar Farooq's story |
-| 12 | Your story | `YourStoryActivity` | Story editor → Your story / Close friends / arrow |
-| 13 | Search | `SearchActivity` | Search button on the top bar |
-| 14 | Friends | `FriendsActivity` | Friends tab |
-| 15 | Profile | `ProfileActivity` | Home → your avatar, or Menu → your profile card |
-| 16 | Edit profile | `EditProfileActivity` | Profile → Edit profile |
-| 17 | Other profile | `OtherProfileActivity` | Search → a person, Friends → a request's avatar or name, or Omar's name on his story |
-| 18 | Notifications | `NotificationsActivity` | Bell tab |
-| 19 | Menu | `MenuActivity` | Menu tab |
-| 20 | Chats | `ChatsActivity` | Chats button on the top bar |
-| 21 | Chat | `ChatActivity` | Chats → any conversation (Aisha Khan's is the one in the design) |
-| 22 | Voice call | `VoiceCallActivity` | Chat → phone button |
-| 23 | Marketplace | `MarketplaceActivity` | Marketplace tab |
-
-## Tests
-
-Two Espresso tests in `app/src/androidTest/.../NavigationFlowTest.kt`:
-
-- **Home → Comments → back to Home**
-- **Log in → Menu → Log out**, checking that Log in is the only screen left (Back closes the app)
-
-Run them in Android Studio (right-click the file → Run) on an emulator or device, or with `./gradlew connectedDebugAndroidTest`.
-
-## Notes
-
-- Photos are vector illustrations (`res/drawable/img_*.xml`) so the app needs no image assets or network access.
-- Back always returns to the previous screen; the Home tab returns to the existing Home, and Log out clears the back stack.
-- Fonts are Figtree (`res/font`); colours and shared styles live in `res/values/colors.xml` and `res/values/themes.xml`.
-- The tab bar and top bar shared by Home, Friends, Marketplace, Notifications and Menu are in `include_tab_bar.xml` / `include_tab_top_bar.xml` and are wired by `TabBar.kt`.
-- All content (names, posts, messages) is sample data; nothing is stored or sent anywhere.
+## 👥 Team
+Built as a two-person project:
+- **Shahzaib Khan** — [@M-shahzaib-khan](https://github.com/M-shahzaib-khan)
+- **Muhammad Umer Abbas** — [@aum1618](https://github.com/aum1618)
